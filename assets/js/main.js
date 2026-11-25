@@ -20,6 +20,7 @@
       heroLead: 'A free guide and workbook to understand the main ways to train, choose your goals, see where you are starting from and pick a direction you can keep up.',
       heroFree: 'Free eBooks. No sign-up, no email, no payment.',
       heroCta: 'Get your free eBooks',
+      heroCoach: 'In-person coaching in Tulum',
       west: 'W',
       dlTitle: 'Choose your language',
       dlIntro: 'Read the guide first, then fill in the workbook. Each file downloads straight to your device.',
@@ -30,9 +31,6 @@
       step4: 'Notice the activities you enjoy, your schedule and what you need to recover.',
       step5: 'Set a preliminary direction and note what needs a closer look.',
       stepsNote: 'The result is a starting direction, not a finished program. Repeat the workbook after a few weeks of consistent training to see what changed.',
-      coachTitle: 'Want help with your results?',
-      coachBody: 'Personalized assessments and coaching are available, online or in person, if you want help turning your workbook into an individual training approach.',
-      coachLink: 'Message me on Instagram',
       footerNote: 'An educational resource. It doesn’t diagnose medical conditions, replace a health professional or prescribe individual exercise. If you have pain, an injury or a health condition, talk to a qualified professional before starting a new program.'
     },
     es: {
@@ -45,6 +43,7 @@
       heroLead: 'Una guía y un cuaderno gratuitos para entender las principales formas de entrenar, elegir tus objetivos, ver desde dónde empiezas y tomar una dirección que puedas mantener.',
       heroFree: 'eBooks gratuitos. Sin registro, sin correo, sin pago.',
       heroCta: 'Obtén tus eBooks gratuitos',
+      heroCoach: 'Coaching presencial en Tulum',
       west: 'O',
       dlTitle: 'Elige tu idioma',
       dlIntro: 'Lee primero la guía y después completa el cuaderno. Cada archivo se descarga directo a tu dispositivo.',
@@ -55,9 +54,6 @@
       step4: 'Reconoce las actividades que disfrutas, tu horario y lo que necesitas para recuperarte.',
       step5: 'Define una dirección inicial y anota qué requiere una evaluación más detallada.',
       stepsNote: 'El resultado es una dirección inicial, no un programa terminado. Repite el cuaderno después de unas semanas de entrenamiento constante para ver qué cambió.',
-      coachTitle: '¿Quieres ayuda con tus resultados?',
-      coachBody: 'Hay evaluaciones personalizadas y acompañamiento, en línea o en persona, si quieres ayuda para convertir tu cuaderno en un enfoque de entrenamiento individual.',
-      coachLink: 'Escríbeme por Instagram',
       footerNote: 'Recurso educativo. No diagnostica condiciones médicas, no sustituye a un profesional de la salud ni prescribe ejercicio individual. Si tienes dolor, una lesión o una condición de salud, consulta a un profesional calificado antes de empezar un programa nuevo.'
     }
   };
@@ -121,8 +117,77 @@
     }
   }
 
+  // Coaching form: builds the message, copies it and opens Ricardo's Instagram chat.
+  // Instagram can't receive messages from a web page, so the visitor pastes and sends it.
+  var IG_CHAT = 'https://ig.me/m/ricardooantonio_';
+
+  function copyText(text, fallbackField) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(fallbackField); });
+    }
+    return Promise.resolve(legacyCopy(fallbackField));
+  }
+
+  function legacyCopy(field) {
+    try { field.removeAttribute('readonly'); field.select(); var ok = document.execCommand('copy'); field.setAttribute('readonly', ''); return ok; }
+    catch (e) { return false; }
+  }
+
+  function initForms() {
+    document.querySelectorAll('[data-coach-form]').forEach(function (form) {
+      var t = JSON.parse(form.getAttribute('data-msg'));
+      var error = form.querySelector('.lead-form__error');
+      var done = form.querySelector('.lead-form__done');
+      var output = form.querySelector('.lead-form__output');
+      var copyBtn = form.querySelector('.lead-form__copy');
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var missing = [];
+        form.querySelectorAll('[required]').forEach(function (f) {
+          var bad = !f.value.trim();
+          f.setAttribute('aria-invalid', String(bad));
+          if (bad) missing.push(f);
+        });
+        if (missing.length) {
+          error.textContent = t.required;
+          error.hidden = false;
+          missing[0].focus();
+          return;
+        }
+        error.hidden = true;
+
+        var v = function (n) { return form.elements[n].value.trim(); };
+        var lines = [t.msgHello, '',
+          t.msgName + ': ' + v('name'),
+          t.msgPlan + ': ' + v('plan'),
+          t.msgGoal + ': ' + v('goal'),
+          t.msgLevel + ': ' + v('level'),
+          t.msgTime + ': ' + v('time')];
+        if (v('note')) lines.push(t.msgNote + ': ' + v('note'));
+        var message = lines.join('\n');
+
+        output.value = message;
+        done.hidden = false;
+        copyText(message, output);
+        // Open the chat in the same click so mobile browsers don't block it.
+        window.open(IG_CHAT, '_blank', 'noopener');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        var label = copyBtn.textContent;
+        copyText(output.value, output).then(function (ok) {
+          if (!ok) { output.focus(); output.select(); return; }
+          copyBtn.textContent = t.copied;
+          setTimeout(function () { copyBtn.textContent = label; }, 1800);
+        });
+      });
+    });
+  }
+
   function init() {
     applyLang(initialLang());
+    initForms();
 
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {

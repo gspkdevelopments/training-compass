@@ -47,7 +47,10 @@
           <h1 id="hero-title" class="hero__title" data-i18n="heroTitle">Discover your training path.</h1>
           <p class="hero__lead" data-i18n="heroLead">A free guide and workbook to understand the main ways to train, choose your goals, see where you are starting from and pick a direction you can keep up.</p>
           <p class="hero__free" data-i18n="heroFree">Free eBooks. No sign-up, no email, no payment.</p>
-          <a class="button" href="#downloads" data-i18n="heroCta">Get your free eBooks</a>
+          <div class="hero__actions">
+            <a class="button" href="#downloads" data-i18n="heroCta">Get your free eBooks</a>
+            <a class="text-link hero__coach" href="#coaching" data-i18n="heroCoach">In-person coaching in Tulum</a>
+          </div>
         </div>
 
         <figure class="dial" aria-hidden="true">
@@ -169,12 +172,160 @@
       </div>
     </section>
 
-    <section class="coaching" aria-labelledby="coaching-title">
-      <div class="wrap coaching__inner">
-        <h2 id="coaching-title" class="coaching__title" data-i18n="coachTitle">Want help with your results?</h2>
-        <p class="coaching__body" data-i18n="coachBody">Personalized assessments and coaching are available, online or in person, if you want help turning your workbook into an individual training approach.</p>
-        <!-- REPLACE YOUR_INSTAGRAM_HANDLE with your Instagram username (without @) -->
-        <a class="text-link coaching__link" href="https://www.instagram.com/ricardooantonio_/" target="_blank" rel="noopener" data-i18n="coachLink">Message me on Instagram</a>
+    <section id="coaching" class="coaching" aria-label="Coaching" tabindex="-1">
+      <div class="wrap">
+        <div class="coach" data-doc-lang="en" lang="en">
+          <p class="eyebrow">In-person coaching · Tulum</p>
+          <h2 class="section-title coach__title">Train with me, on a plan built for you.</h2>
+          <p class="coach__lead">Bring your workbook and I’ll turn it into a plan. We train together in Tulum, with clear progressions and regular check-ins on your progress.</p>
+          <p class="coach__story">I’m Ricardo. I’ve trained calisthenics seriously since 2016. I learned discipline through five years of military school and karate; now I help you build your own, at your pace and without extreme routines.</p>
+
+          <div class="coach__grid">
+            <div>
+              <h3 class="coach__h3">This is for you if…</h3>
+              <ul class="checks"><li>You want your first pull-up, more strength or your first skills.</li><li>You already move a bit and want structure and someone to correct your technique.</li><li>You can commit to training 2 or 3 times a week.</li><li>You’d rather progress steadily than look for shortcuts.</li></ul>
+            </div>
+            <div>
+              <h3 class="coach__h3">How it works</h3>
+              <ol class="how"><li><span><strong>Message me.</strong> Fill in the form below and send it to me on Instagram.</span></li><li><span><strong>Free assessment.</strong> We review your workbook, your goals and how you move. Free when you start a monthly plan.</span></li><li><span><strong>We start.</strong> You pick your plan and we train with progressions at your level.</span></li><li><span><strong>We adjust.</strong> Every month we review your progress and update the plan.</span></li></ol>
+            </div>
+          </div>
+
+          <h3 class="coach__h3 coach__h3--plans">Plans</h3>
+          <ul class="plans" role="list">
+            <li class="plan">
+              
+              <h4 class="plan__name">Base</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>2,000<span class="plan__per">/month</span></p>
+              <ul class="plan__list"><li>2 sessions a week (8 a month)</li><li>Progressions for your level</li><li>Technique correction every session</li></ul>
+            </li>
+            <li class="plan plan--featured">
+              <p class="plan__badge">Most complete</p>
+              <h4 class="plan__name">Progress</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>3,000<span class="plan__per">/month</span></p>
+              <ul class="plan__list"><li>3 sessions a week (12 a month)</li><li>A routine for the days you train alone</li><li>Monthly progress review</li></ul>
+            </li>
+            <li class="plan">
+              
+              <h4 class="plan__name">Duo</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>3,000<span class="plan__per">/month</span></p>
+              <ul class="plan__list"><li>Base plan for 2 people training together</li><li>Duo Progress: $5,000/month</li><li>Total price for both people</li></ul>
+            </li>
+            <li class="plan">
+              
+              <h4 class="plan__name">Single session</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>450<span class="plan__per"></span></p>
+              <ul class="plan__list"><li>One training session</li><li>To try it out or while visiting Tulum</li></ul>
+            </li>
+          </ul>
+          <p class="plans__note">Prices in Mexican pesos (MXN). The initial assessment is free when you start a monthly plan.</p>
+
+          <form class="lead-form" data-coach-form data-msg='{&quot;msgHello&quot;: &quot;Hi Ricardo, I found you through The Training Compass and I’m interested in in-person coaching.&quot;, &quot;msgName&quot;: &quot;Name&quot;, &quot;msgPlan&quot;: &quot;Plan&quot;, &quot;msgGoal&quot;: &quot;Goal&quot;, &quot;msgLevel&quot;: &quot;Level&quot;, &quot;msgTime&quot;: &quot;Time&quot;, &quot;msgNote&quot;: &quot;Note&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;required&quot;: &quot;Please complete the highlighted fields.&quot;}' novalidate>
+            <h3 class="coach__h3">Tell me about you</h3>
+            <p class="lead-form__intro">Fill in these details and tap the button. My Instagram chat will open with your message ready to paste and send.</p>
+            <div class="field"><label for="en-name">Name</label><input id="en-name" name="name" type="text" autocomplete="given-name" maxlength="60" required></div>
+            <div class="field-row">
+              <div class="field"><label for="en-plan">Plan you’re interested in</label><select id="en-plan" name="plan" required><option value="" disabled selected>Choose one</option><option>Base</option><option>Progress</option><option>Duo Base</option><option>Duo Progress</option><option>Single session</option><option>Not sure yet</option></select></div>
+              <div class="field"><label for="en-goal">Main goal</label><select id="en-goal" name="goal" required><option value="" disabled selected>Choose one</option><option>My first pull-up</option><option>More strength</option><option>Build muscle</option><option>Skills (muscle-up, L-sit, handstand)</option><option>General fitness</option><option>Other</option></select></div>
+              <div class="field"><label for="en-level">Your level (from your workbook)</label><select id="en-level" name="level" required><option value="" disabled selected>Choose one</option><option>Foundation</option><option>Developing</option><option>Established</option><option>I haven’t done the workbook yet</option></select></div>
+              <div class="field"><label for="en-time">Preferred time</label><select id="en-time" name="time" required><option value="" disabled selected>Choose one</option><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></div>
+            </div>
+            <div class="field"><label for="en-note">Anything else I should know (optional)</label><textarea id="en-note" name="note" rows="3" maxlength="300" placeholder="Injuries I should know about, days you prefer, etc."></textarea></div>
+            <p class="lead-form__error" role="alert" hidden></p>
+            <button type="submit" class="button lead-form__submit">Send via Instagram</button>
+            <p class="lead-form__hint">In Instagram, press and hold the message field, paste and send.</p>
+            <div class="lead-form__done" hidden>
+              <p class="lead-form__done-title">Your message is copied.</p>
+              <p>If Instagram didn’t open, open it here: <a class="text-link" href="https://ig.me/m/ricardooantonio_" target="_blank" rel="noopener">Open my Instagram chat</a></p>
+              <p>Didn’t copy? Copy it from here:</p>
+              <textarea class="lead-form__output" rows="7" readonly aria-label="Didn’t copy? Copy it from here:"></textarea>
+              <button type="button" class="button button--ghost lead-form__copy">Copy message</button>
+            </div>
+          </form>
+
+          <div class="faq">
+            <h3 class="coach__h3">Questions</h3>
+            <details class="faq__item"><summary>Do I need experience?</summary><p>No. We start with the right variation for your level, even if you can’t do a pull-up yet.</p></details><details class="faq__item"><summary>Where do we train?</summary><p>At outdoor calisthenics spots in Tulum. We set the place and time at the assessment.</p></details><details class="faq__item"><summary>Do I need equipment?</summary><p>No. We use the bars at the spot; if anything extra is needed, I’ll tell you beforehand.</p></details><details class="faq__item"><summary>What if I have an injury or a health condition?</summary><p>Check with a health professional first. I work within their advice.</p></details>
+          </div>
+
+          <a class="text-link coach__ig" href="https://www.instagram.com/ricardooantonio_/" target="_blank" rel="noopener">See my content on Instagram · @ricardooantonio_</a>
+        </div>
+        <div class="coach" data-doc-lang="es" lang="es">
+          <p class="eyebrow">Coaching presencial · Tulum</p>
+          <h2 class="section-title coach__title">Entrena conmigo, con un plan hecho para ti.</h2>
+          <p class="coach__lead">Traes tu cuaderno y yo lo convierto en un plan. Entrenamos juntos en Tulum, con progresiones claras y seguimiento de tus avances.</p>
+          <p class="coach__story">Soy Ricardo. Entreno calistenia con intensidad desde 2016. La disciplina la aprendí en cinco años de colegio militar y en el karate; hoy te ayudo a construir la tuya, a tu ritmo y sin rutinas extremas.</p>
+
+          <div class="coach__grid">
+            <div>
+              <h3 class="coach__h3">Es para ti si…</h3>
+              <ul class="checks"><li>Quieres tu primera dominada, más fuerza o tus primeras habilidades.</li><li>Ya te mueves un poco y buscas estructura y alguien que corrija tu técnica.</li><li>Puedes comprometerte a entrenar 2 o 3 veces por semana.</li><li>Prefieres progresar con constancia antes que con atajos.</li></ul>
+            </div>
+            <div>
+              <h3 class="coach__h3">Cómo funciona</h3>
+              <ol class="how"><li><span><strong>Escríbeme.</strong> Llena el formulario de abajo y envíamelo por Instagram.</span></li><li><span><strong>Evaluación gratis.</strong> Revisamos tu cuaderno, tus objetivos y cómo te mueves. Sin costo al empezar un plan mensual.</span></li><li><span><strong>Empezamos.</strong> Eliges tu plan y entrenamos con progresiones a tu nivel.</span></li><li><span><strong>Ajustamos.</strong> Cada mes revisamos tus avances y actualizamos el plan.</span></li></ol>
+            </div>
+          </div>
+
+          <h3 class="coach__h3 coach__h3--plans">Planes</h3>
+          <ul class="plans" role="list">
+            <li class="plan">
+              
+              <h4 class="plan__name">Base</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>2,000<span class="plan__per">/mes</span></p>
+              <ul class="plan__list"><li>2 sesiones por semana (8 al mes)</li><li>Progresiones según tu nivel</li><li>Corrección de técnica en cada sesión</li></ul>
+            </li>
+            <li class="plan plan--featured">
+              <p class="plan__badge">Más completo</p>
+              <h4 class="plan__name">Progreso</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>3,000<span class="plan__per">/mes</span></p>
+              <ul class="plan__list"><li>3 sesiones por semana (12 al mes)</li><li>Rutina para los días que entrenas solo</li><li>Revisión mensual de avances</li></ul>
+            </li>
+            <li class="plan">
+              
+              <h4 class="plan__name">Dúo</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>3,000<span class="plan__per">/mes</span></p>
+              <ul class="plan__list"><li>Plan Base para 2 personas que entrenan juntas</li><li>Dúo Progreso: $5,000/mes</li><li>Precio total por las dos personas</li></ul>
+            </li>
+            <li class="plan">
+              
+              <h4 class="plan__name">Sesión suelta</h4>
+              <p class="plan__price"><span class="plan__cur">$</span>450<span class="plan__per"></span></p>
+              <ul class="plan__list"><li>Una sesión de entrenamiento</li><li>Para probar o si estás de visita en Tulum</li></ul>
+            </li>
+          </ul>
+          <p class="plans__note">Precios en pesos mexicanos. La evaluación inicial es gratuita al empezar un plan mensual.</p>
+
+          <form class="lead-form" data-coach-form data-msg='{&quot;msgHello&quot;: &quot;Hola Ricardo, vengo de La Brújula del Entrenamiento y me interesa el coaching presencial.&quot;, &quot;msgName&quot;: &quot;Nombre&quot;, &quot;msgPlan&quot;: &quot;Plan&quot;, &quot;msgGoal&quot;: &quot;Objetivo&quot;, &quot;msgLevel&quot;: &quot;Nivel&quot;, &quot;msgTime&quot;: &quot;Horario&quot;, &quot;msgNote&quot;: &quot;Nota&quot;, &quot;copied&quot;: &quot;Copiado&quot;, &quot;required&quot;: &quot;Completa los campos marcados.&quot;}' novalidate>
+            <h3 class="coach__h3">Cuéntame sobre ti</h3>
+            <p class="lead-form__intro">Llena estos datos y pulsa el botón. Se abrirá mi chat de Instagram con tu mensaje listo para pegar y enviar.</p>
+            <div class="field"><label for="es-name">Nombre</label><input id="es-name" name="name" type="text" autocomplete="given-name" maxlength="60" required></div>
+            <div class="field-row">
+              <div class="field"><label for="es-plan">Plan que te interesa</label><select id="es-plan" name="plan" required><option value="" disabled selected>Elige una opción</option><option>Base</option><option>Progreso</option><option>Dúo Base</option><option>Dúo Progreso</option><option>Sesión suelta</option><option>Aún no lo sé</option></select></div>
+              <div class="field"><label for="es-goal">Objetivo principal</label><select id="es-goal" name="goal" required><option value="" disabled selected>Elige una opción</option><option>Mi primera dominada</option><option>Más fuerza</option><option>Desarrollar músculo</option><option>Habilidades (muscle-up, L-sit, handstand)</option><option>Condición física general</option><option>Otro</option></select></div>
+              <div class="field"><label for="es-level">Tu nivel (según tu cuaderno)</label><select id="es-level" name="level" required><option value="" disabled selected>Elige una opción</option><option>Base</option><option>En desarrollo</option><option>Consolidado</option><option>Aún no hago el cuaderno</option></select></div>
+              <div class="field"><label for="es-time">Horario preferido</label><select id="es-time" name="time" required><option value="" disabled selected>Elige una opción</option><option>Mañana</option><option>Mediodía</option><option>Tarde</option><option>Noche</option><option>Flexible</option></select></div>
+            </div>
+            <div class="field"><label for="es-note">Algo más que deba saber (opcional)</label><textarea id="es-note" name="note" rows="3" maxlength="300" placeholder="Lesiones que deba conocer, días que prefieres, etc."></textarea></div>
+            <p class="lead-form__error" role="alert" hidden></p>
+            <button type="submit" class="button lead-form__submit">Enviar por Instagram</button>
+            <p class="lead-form__hint">En Instagram, mantén presionado el campo de mensaje, pega y envía.</p>
+            <div class="lead-form__done" hidden>
+              <p class="lead-form__done-title">Tu mensaje está copiado.</p>
+              <p>Si Instagram no se abrió, ábrelo aquí: <a class="text-link" href="https://ig.me/m/ricardooantonio_" target="_blank" rel="noopener">Abrir mi chat de Instagram</a></p>
+              <p>¿No se copió? Cópialo desde aquí:</p>
+              <textarea class="lead-form__output" rows="7" readonly aria-label="¿No se copió? Cópialo desde aquí:"></textarea>
+              <button type="button" class="button button--ghost lead-form__copy">Copiar mensaje</button>
+            </div>
+          </form>
+
+          <div class="faq">
+            <h3 class="coach__h3">Preguntas frecuentes</h3>
+            <details class="faq__item"><summary>¿Necesito experiencia?</summary><p>No. Empezamos con la variante adecuada para tu nivel, aunque todavía no puedas hacer una dominada.</p></details><details class="faq__item"><summary>¿Dónde entrenamos?</summary><p>En espacios de calistenia al aire libre en Tulum. Definimos lugar y horario en la evaluación.</p></details><details class="faq__item"><summary>¿Necesito equipo?</summary><p>No. Usamos barras y paralelas del lugar; si hace falta algo extra, te lo digo antes.</p></details><details class="faq__item"><summary>¿Y si tengo una lesión o condición de salud?</summary><p>Consulta primero a un profesional de la salud. Yo trabajo dentro de sus indicaciones.</p></details>
+          </div>
+
+          <a class="text-link coach__ig" href="https://www.instagram.com/ricardooantonio_/" target="_blank" rel="noopener">Ver mi contenido en Instagram · @ricardooantonio_</a>
+        </div>
       </div>
     </section>
   </main>
