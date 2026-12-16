@@ -625,7 +625,13 @@ body::before {
 
 .coach__title { margin-top: .6rem; max-width: 16ch; text-wrap: balance; }
 .coach__lead { margin-top: 1.1rem; font-size: 1.1875rem; max-width: 36em; }
-.coach__story { margin-top: 1rem; color: var(--muted); max-width: 38em; }
+.coach__about { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; margin-top: 1.5rem; }
+.coach__about picture { max-width: 13rem; }
+.coach__photo { width: 100%; height: auto; aspect-ratio: 520 / 965; object-fit: cover; border-radius: 10px; display: block; }
+.coach__story { margin-top: 0; color: var(--muted); max-width: 38em; }
+.coach__fact { margin-top: .9rem; font-size: .9375rem; color: var(--muted); }
+.coach__fact b { color: var(--pine); font-weight: 700; }
+@media (min-width: 48rem) { .coach__about { grid-template-columns: 13rem 1fr; gap: 2rem; } }
 
 .coach__h3 {
   font-size: 1.375rem;
